@@ -108,6 +108,7 @@ const searchItems: MenuLink[] = [
   { label: "About Us", href: "/about" },
   { label: "Our Company", href: "/about" },
   { label: "Careers", href: "/career" },
+  { label: "Events & Culture", href: "/events" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -264,6 +265,12 @@ export default function Header({
             className="flex h-full items-center whitespace-nowrap text-sm text-white/90 transition-colors hover:text-[#86bc25]"
           >
             About Us
+          </Link>
+          <Link
+            href="/events"
+            className="flex h-full items-center whitespace-nowrap text-sm text-white/90 transition-colors hover:text-[#86bc25]"
+          >
+            Events &amp; Culture
           </Link>
           {navigationMenus.map((menu) => (
             <button
@@ -520,6 +527,14 @@ export default function Header({
                     className="group flex w-full items-center justify-between gap-6 border-b border-white/15 py-5 text-[clamp(1.6rem,6vw,2.35rem)] font-light leading-tight text-white/85 transition-colors hover:text-[#86bc25]"
                   >
                     About Us
+                    <ChevronRight className="h-6 w-6 shrink-0 text-white group-hover:text-[#86bc25]" strokeWidth={1.8} />
+                  </Link>
+                  <Link
+                    href="/events"
+                    onClick={closeMobileMenu}
+                    className="group flex w-full items-center justify-between gap-6 border-b border-white/15 py-5 text-[clamp(1.6rem,6vw,2.35rem)] font-light leading-tight text-white/85 transition-colors hover:text-[#86bc25]"
+                  >
+                    Events &amp; Culture
                     <ChevronRight className="h-6 w-6 shrink-0 text-white group-hover:text-[#86bc25]" strokeWidth={1.8} />
                   </Link>
                   {navigationMenus.map((menu) => (
