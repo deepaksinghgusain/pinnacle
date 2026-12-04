@@ -26,6 +26,7 @@ export default async function Page() {
             <TabsTrigger value="about">About Page</TabsTrigger>
             <TabsTrigger value="services">Service Page</TabsTrigger>
             <TabsTrigger value="contact">Contact Page</TabsTrigger>
+            <TabsTrigger value="events">Event Page</TabsTrigger>
             <TabsTrigger value="career">Career Page</TabsTrigger>
             <TabsTrigger value="growth-learning">Growth and Learning</TabsTrigger>
             <TabsTrigger value="culture">Culture</TabsTrigger>

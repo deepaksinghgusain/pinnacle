@@ -80,6 +80,11 @@ const data = {
       icon: <BriefcaseBusiness />,
     },
     {
+      title: "Events",
+      url: "/admin/upcomming-events",
+      icon: <Settings />,
+    },
+    {
       title: "Testimonials",
       url: "/admin/testimonial",
       icon: <ClipboardPenLine />,
