@@ -551,7 +551,7 @@ export default function Home({ settings, services, testimonials }: HomeProps) {
                 <Link
                   key={service.id}
                   id={index === 0 ? "service-back-office" : `service-${service.id}`}
-                  href={`/service/${service.slug}`}
+                  href={`/${service.slug}`}
                   className={`group relative flex flex-col justify-between rounded-2xl border border-slate-800/80 bg-[#091526]/85 p-7 shadow-sm transition-all duration-300 hover:border-slate-700/80 hover:bg-[#0c1d36] hover:shadow-xl hover:shadow-blue-950/30 sm:p-8 ${
                     homepageServices.length === 5 && index === 4
                       ? "md:col-span-2 lg:col-span-2"

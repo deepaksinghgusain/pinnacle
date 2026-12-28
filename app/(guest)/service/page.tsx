@@ -136,7 +136,7 @@ export default async function ServicesPage() {
                 return (
                   <Link
                     key={service.id}
-                    href={`/service/${service.slug}`}
+                    href={`/${service.slug}`}
                     className="group flex min-h-64 flex-col justify-between border border-white/10 bg-[#091526]/90 p-6 transition duration-300 hover:-translate-y-1 hover:border-orange-400/40 hover:bg-[#0c1d36] hover:shadow-xl hover:shadow-blue-950/30 sm:p-7"
                   >
                     <div>

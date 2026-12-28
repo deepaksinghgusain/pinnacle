@@ -281,7 +281,7 @@ export default async function ServiceDetailPage({
               {relatedServices.map((relatedService, index) => (
                 <Link
                   key={relatedService.id}
-                  href={`/service/${relatedService.slug}`}
+                  href={`/${relatedService.slug}`}
                   className="group border border-slate-200 p-5 transition hover:border-orange-300 hover:bg-orange-50/40 sm:p-6"
                 >
                   <p className="font-mono text-xs text-orange-600">
