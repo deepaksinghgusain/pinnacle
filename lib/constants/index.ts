@@ -48,6 +48,7 @@ export const serviceCategoryDefaultValues = {
 
 export const serviceDefaultValues = {
   title: "",
+  slug: "",
   shortDescription: "",
   description: "",
   image: "",

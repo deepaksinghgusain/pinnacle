@@ -134,6 +134,7 @@ const outcomeFocusSchema = z.object({
 export const serviceSchema = z.object({
   id: z.string().optional(),
   title: z.string().trim().min(1, "Service title is required").max(255),
+  slug: z.string().trim().min(1, "Slug is required").max(255),
   shortDescription: z.string().trim().min(1, "Short description is required").max(500),
   description: z.string().trim().min(1, "Description is required"),
   image: z.union([z.instanceof(File), z.string().nullable()]).optional(),

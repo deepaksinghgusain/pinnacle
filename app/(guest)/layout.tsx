@@ -22,9 +22,9 @@ export default async function GuestLayout({
     label: name,
     href: `/industries/${slug}`,
   })) ?? null;
-  const serviceItems = services?.map(({ id, title }) => ({
+  const serviceItems = services?.map(({ slug, title }) => ({
     label: title,
-    href: `/service/${id}`,
+    href: `/service/${slug}`,
   })) ?? null;
   const caseStudyItems = editorial?.caseStudies.map(({ name, slug }) => ({
     label: name,

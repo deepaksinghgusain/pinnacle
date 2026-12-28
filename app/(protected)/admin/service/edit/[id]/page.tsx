@@ -26,7 +26,7 @@ const ServiceCategoryEditPage = async ({ params }: { params: Promise<{ id: strin
         <div className="flex justify-between items-center">
           <h1>Edit Service</h1>
 
-          <Button asChild className="bg-blue-500 hover:bg-blue-600">
+          <Button asChild nativeButton={false} className="bg-blue-500 hover:bg-blue-600">
             <Link href="/admin/service">Back</Link>
           </Button>
         </div>

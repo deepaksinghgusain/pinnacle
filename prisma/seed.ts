@@ -1237,6 +1237,7 @@ async function seedContent() {
     const id = seedUuid("service", service.key);
     const data = {
       title: service.title,
+      slug: service.key,
       shortDescription: service.shortDescription,
       description: service.description,
       image: service.image,

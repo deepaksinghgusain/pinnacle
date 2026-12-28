@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import React from "react";
-import { Path, PathValue, SubmitHandler, UseFormReturn, useForm } from "react-hook-form";
+import { Path, PathValue, SubmitHandler, UseFormReturn, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { serviceSchema } from "@/lib/validators";
 import { serviceDefaultValues } from "@/lib/constants";
@@ -32,6 +32,16 @@ type ServiceFormProps = {
     data?: Service;
     update?: boolean;
 };
+
+function toSlug(value: string) {
+    return value
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+}
 
 function SectionItemList({
     form,
@@ -105,8 +115,16 @@ const ServiceForm = ({ categories, data, update }: ServiceFormProps) => {
         defaultValues: data || serviceDefaultValues,
     });
 
+    const [slugWasEdited, setSlugWasEdited] = React.useState(Boolean(data));
     const [isPending, setIsPending] = React.useState(false);
     const [preview, setPreview] = React.useState<string | null>(null);
+    const title = useWatch({ control: form.control, name: "title" });
+
+    React.useEffect(() => {
+        if (!slugWasEdited) {
+            form.setValue("slug", toSlug(title));
+        }
+    }, [form, slugWasEdited, title]);
 
     const onSubmit: SubmitHandler<CreateServiceValues> = async (values) => {
         setIsPending(true);
@@ -159,7 +177,7 @@ const ServiceForm = ({ categories, data, update }: ServiceFormProps) => {
                 className="space-y-6"
                 onSubmit={form.handleSubmit(onSubmit)}
             >
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 md:grid-cols-3">
                     <FormField
                         control={form.control}
                         name="title"
@@ -168,6 +186,28 @@ const ServiceForm = ({ categories, data, update }: ServiceFormProps) => {
                                 <FormLabel htmlFor="title">Service Title</FormLabel>
                                 <FormControl>
                                     <Input id="title" placeholder="Enter service title" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+
+                    <FormField
+                        control={form.control}
+                        name="slug"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel htmlFor="slug">Slug</FormLabel>
+                                <FormControl>
+                                    <Input
+                                        id="slug"
+                                        placeholder="Enter service slug"
+                                        {...field}
+                                        onChange={(event) => {
+                                            setSlugWasEdited(true);
+                                            field.onChange(toSlug(event.target.value));
+                                        }}
+                                    />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -198,6 +238,8 @@ const ServiceForm = ({ categories, data, update }: ServiceFormProps) => {
                             </FormItem>
                         )}
                     />
+                </div>
+                <div className="grid gap-4 md:grid-cols-2">
 
                     <FormField
                         control={form.control}

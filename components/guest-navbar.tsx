@@ -180,7 +180,7 @@ export function GuestNavbar({ settings }: { settings: any }) {
                           .map((item: any) => (
                             <SheetClose asChild key={item.id}>
                               <Link
-                                href={`/service/${item.id}`}
+                                href={`/service/${item.slug}`}
                                 className="rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-950"
                               >
                                 {item.title}
@@ -329,7 +329,7 @@ export function GuestNavbar({ settings }: { settings: any }) {
                         .map((item: any) => (
                           <Link
                             key={item.id}
-                            href={`/service/${item.id}`}
+                            href={`/service/${item.slug}`}
                             onClick={() => setDesktopDropdownOpen(false)}
                             className="group flex items-start gap-2 rounded-2xl border border-slate-200 px-4 py-2 transition-all duration-300 hover:border-[#185980] hover:bg-[#185980] hover:shadow-lg"
                           >

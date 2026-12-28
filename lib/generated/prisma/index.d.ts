@@ -15871,6 +15871,7 @@ export namespace Prisma {
   export type ServicesMinAggregateOutputType = {
     id: string | null
     title: string | null
+    slug: string | null
     shortDescription: string | null
     description: string | null
     image: string | null
@@ -15883,6 +15884,7 @@ export namespace Prisma {
   export type ServicesMaxAggregateOutputType = {
     id: string | null
     title: string | null
+    slug: string | null
     shortDescription: string | null
     description: string | null
     image: string | null
@@ -15895,6 +15897,7 @@ export namespace Prisma {
   export type ServicesCountAggregateOutputType = {
     id: number
     title: number
+    slug: number
     shortDescription: number
     description: number
     image: number
@@ -15909,6 +15912,7 @@ export namespace Prisma {
   export type ServicesMinAggregateInputType = {
     id?: true
     title?: true
+    slug?: true
     shortDescription?: true
     description?: true
     image?: true
@@ -15921,6 +15925,7 @@ export namespace Prisma {
   export type ServicesMaxAggregateInputType = {
     id?: true
     title?: true
+    slug?: true
     shortDescription?: true
     description?: true
     image?: true
@@ -15933,6 +15938,7 @@ export namespace Prisma {
   export type ServicesCountAggregateInputType = {
     id?: true
     title?: true
+    slug?: true
     shortDescription?: true
     description?: true
     image?: true
@@ -16018,6 +16024,7 @@ export namespace Prisma {
   export type ServicesGroupByOutputType = {
     id: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image: string | null
@@ -16047,6 +16054,7 @@ export namespace Prisma {
   export type ServicesSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    slug?: boolean
     shortDescription?: boolean
     description?: boolean
     image?: boolean
@@ -16065,6 +16073,7 @@ export namespace Prisma {
   export type ServicesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    slug?: boolean
     shortDescription?: boolean
     description?: boolean
     image?: boolean
@@ -16078,6 +16087,7 @@ export namespace Prisma {
   export type ServicesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    slug?: boolean
     shortDescription?: boolean
     description?: boolean
     image?: boolean
@@ -16091,6 +16101,7 @@ export namespace Prisma {
   export type ServicesSelectScalar = {
     id?: boolean
     title?: boolean
+    slug?: boolean
     shortDescription?: boolean
     description?: boolean
     image?: boolean
@@ -16100,7 +16111,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type ServicesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "shortDescription" | "description" | "image" | "status" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["services"]>
+  export type ServicesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "shortDescription" | "description" | "image" | "status" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["services"]>
   export type ServicesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     category?: boolean | ServiceCategoryDefaultArgs<ExtArgs>
     serviceBenefits?: boolean | Services$serviceBenefitsArgs<ExtArgs>
@@ -16129,6 +16140,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       title: string
+      slug: string
       shortDescription: string
       description: string
       image: string | null
@@ -16567,6 +16579,7 @@ export namespace Prisma {
   interface ServicesFieldRefs {
     readonly id: FieldRef<"Services", 'String'>
     readonly title: FieldRef<"Services", 'String'>
+    readonly slug: FieldRef<"Services", 'String'>
     readonly shortDescription: FieldRef<"Services", 'String'>
     readonly description: FieldRef<"Services", 'String'>
     readonly image: FieldRef<"Services", 'String'>
@@ -29577,6 +29590,7 @@ export namespace Prisma {
   export const ServicesScalarFieldEnum: {
     id: 'id',
     title: 'title',
+    slug: 'slug',
     shortDescription: 'shortDescription',
     description: 'description',
     image: 'image',
@@ -31423,6 +31437,7 @@ export namespace Prisma {
     NOT?: ServicesWhereInput | ServicesWhereInput[]
     id?: UuidFilter<"Services"> | string
     title?: StringFilter<"Services"> | string
+    slug?: StringFilter<"Services"> | string
     shortDescription?: StringFilter<"Services"> | string
     description?: StringFilter<"Services"> | string
     image?: StringNullableFilter<"Services"> | string | null
@@ -31441,6 +31456,7 @@ export namespace Prisma {
   export type ServicesOrderByWithRelationInput = {
     id?: SortOrder
     title?: SortOrder
+    slug?: SortOrder
     shortDescription?: SortOrder
     description?: SortOrder
     image?: SortOrderInput | SortOrder
@@ -31458,6 +31474,7 @@ export namespace Prisma {
 
   export type ServicesWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    slug?: string
     AND?: ServicesWhereInput | ServicesWhereInput[]
     OR?: ServicesWhereInput[]
     NOT?: ServicesWhereInput | ServicesWhereInput[]
@@ -31475,11 +31492,12 @@ export namespace Prisma {
     deliveryProcess?: XOR<DeliveryProcessNullableScalarRelationFilter, DeliveryProcessWhereInput> | null
     outcomeFocuses?: XOR<OutcomeFocusNullableScalarRelationFilter, OutcomeFocusWhereInput> | null
     contactSection?: XOR<ContactSectionNullableScalarRelationFilter, ContactSectionWhereInput> | null
-  }, "id">
+  }, "id" | "slug">
 
   export type ServicesOrderByWithAggregationInput = {
     id?: SortOrder
     title?: SortOrder
+    slug?: SortOrder
     shortDescription?: SortOrder
     description?: SortOrder
     image?: SortOrderInput | SortOrder
@@ -31498,6 +31516,7 @@ export namespace Prisma {
     NOT?: ServicesScalarWhereWithAggregatesInput | ServicesScalarWhereWithAggregatesInput[]
     id?: UuidWithAggregatesFilter<"Services"> | string
     title?: StringWithAggregatesFilter<"Services"> | string
+    slug?: StringWithAggregatesFilter<"Services"> | string
     shortDescription?: StringWithAggregatesFilter<"Services"> | string
     description?: StringWithAggregatesFilter<"Services"> | string
     image?: StringNullableWithAggregatesFilter<"Services"> | string | null
@@ -34229,6 +34248,7 @@ export namespace Prisma {
   export type ServicesCreateInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -34246,6 +34266,7 @@ export namespace Prisma {
   export type ServicesUncheckedCreateInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -34263,6 +34284,7 @@ export namespace Prisma {
   export type ServicesUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34280,6 +34302,7 @@ export namespace Prisma {
   export type ServicesUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34297,6 +34320,7 @@ export namespace Prisma {
   export type ServicesCreateManyInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -34309,6 +34333,7 @@ export namespace Prisma {
   export type ServicesUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34320,6 +34345,7 @@ export namespace Prisma {
   export type ServicesUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -36299,6 +36325,7 @@ export namespace Prisma {
   export type ServicesCountOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    slug?: SortOrder
     shortDescription?: SortOrder
     description?: SortOrder
     image?: SortOrder
@@ -36311,6 +36338,7 @@ export namespace Prisma {
   export type ServicesMaxOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    slug?: SortOrder
     shortDescription?: SortOrder
     description?: SortOrder
     image?: SortOrder
@@ -36323,6 +36351,7 @@ export namespace Prisma {
   export type ServicesMinOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    slug?: SortOrder
     shortDescription?: SortOrder
     description?: SortOrder
     image?: SortOrder
@@ -38002,6 +38031,7 @@ export namespace Prisma {
   export type ServicesCreateWithoutCategoryInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38018,6 +38048,7 @@ export namespace Prisma {
   export type ServicesUncheckedCreateWithoutCategoryInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38063,6 +38094,7 @@ export namespace Prisma {
     NOT?: ServicesScalarWhereInput | ServicesScalarWhereInput[]
     id?: UuidFilter<"Services"> | string
     title?: StringFilter<"Services"> | string
+    slug?: StringFilter<"Services"> | string
     shortDescription?: StringFilter<"Services"> | string
     description?: StringFilter<"Services"> | string
     image?: StringNullableFilter<"Services"> | string | null
@@ -38383,6 +38415,7 @@ export namespace Prisma {
   export type ServicesCreateWithoutServiceBenefitsInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38399,6 +38432,7 @@ export namespace Prisma {
   export type ServicesUncheckedCreateWithoutServiceBenefitsInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38431,6 +38465,7 @@ export namespace Prisma {
   export type ServicesUpdateWithoutServiceBenefitsInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -38447,6 +38482,7 @@ export namespace Prisma {
   export type ServicesUncheckedUpdateWithoutServiceBenefitsInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -38463,6 +38499,7 @@ export namespace Prisma {
   export type ServicesCreateWithoutCapabilitiesInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38479,6 +38516,7 @@ export namespace Prisma {
   export type ServicesUncheckedCreateWithoutCapabilitiesInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38511,6 +38549,7 @@ export namespace Prisma {
   export type ServicesUpdateWithoutCapabilitiesInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -38527,6 +38566,7 @@ export namespace Prisma {
   export type ServicesUncheckedUpdateWithoutCapabilitiesInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -38543,6 +38583,7 @@ export namespace Prisma {
   export type ServicesCreateWithoutDeliveryProcessInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38559,6 +38600,7 @@ export namespace Prisma {
   export type ServicesUncheckedCreateWithoutDeliveryProcessInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38591,6 +38633,7 @@ export namespace Prisma {
   export type ServicesUpdateWithoutDeliveryProcessInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -38607,6 +38650,7 @@ export namespace Prisma {
   export type ServicesUncheckedUpdateWithoutDeliveryProcessInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -38623,6 +38667,7 @@ export namespace Prisma {
   export type ServicesCreateWithoutOutcomeFocusesInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38639,6 +38684,7 @@ export namespace Prisma {
   export type ServicesUncheckedCreateWithoutOutcomeFocusesInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38671,6 +38717,7 @@ export namespace Prisma {
   export type ServicesUpdateWithoutOutcomeFocusesInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -38687,6 +38734,7 @@ export namespace Prisma {
   export type ServicesUncheckedUpdateWithoutOutcomeFocusesInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -38703,6 +38751,7 @@ export namespace Prisma {
   export type ServicesCreateWithoutContactSectionInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38719,6 +38768,7 @@ export namespace Prisma {
   export type ServicesUncheckedCreateWithoutContactSectionInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -38751,6 +38801,7 @@ export namespace Prisma {
   export type ServicesUpdateWithoutContactSectionInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -38767,6 +38818,7 @@ export namespace Prisma {
   export type ServicesUncheckedUpdateWithoutContactSectionInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -39157,6 +39209,7 @@ export namespace Prisma {
   export type ServicesCreateManyCategoryInput = {
     id?: string
     title: string
+    slug: string
     shortDescription: string
     description: string
     image?: string | null
@@ -39168,6 +39221,7 @@ export namespace Prisma {
   export type ServicesUpdateWithoutCategoryInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -39184,6 +39238,7 @@ export namespace Prisma {
   export type ServicesUncheckedUpdateWithoutCategoryInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -39200,6 +39255,7 @@ export namespace Prisma {
   export type ServicesUncheckedUpdateManyWithoutCategoryInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     shortDescription?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null

@@ -156,6 +156,45 @@ export async function getServiceById(id: string) {
   }
 }
 
+export async function getServiceBySlug(slug: string) {
+  try {
+    const service = await prisma.services.findUnique({
+      where: { slug },
+      include: {
+        serviceBenefits: true,
+        capabilities: true,
+        deliveryProcess: true,
+        outcomeFocuses: true,
+        category: true,
+        contactSection: true,
+      },
+    });
+
+    if (!service) {
+      return {
+        success: false,
+        message: "Service not found",
+      };
+    }
+
+    const payload = {
+      ...omitTimestamps(service),
+      serviceCategory: service.category,
+    };
+
+    return {
+      success: true,
+      data: payload,
+      message: "Service fetched successfully",
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: formatError(error),
+    };
+  }
+}
+
 export async function createService(
   data: z.infer<typeof serviceSchema>,
 ): Promise<ActionResponse> {
@@ -170,6 +209,7 @@ export async function createService(
     const createdService = await prisma.services.create({
       data: {
         title: parsedService.title,
+        slug: parsedService.slug,
         shortDescription: parsedService.shortDescription,
         description: parsedService.description,
         image: imageValue,
@@ -265,6 +305,7 @@ export async function updateService(
       where: { id },
       data: {
         title: service.title,
+        slug: service.slug,
         shortDescription: service.shortDescription,
         description: service.description,
         image: imageValue,

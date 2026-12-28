@@ -8,7 +8,7 @@ export async function getServiceNavigation() {
         status: Status.ACTIVE,
         category: { status: Status.ACTIVE },
       },
-      select: { id: true, title: true },
+      select: { slug: true, title: true },
       orderBy: { title: "asc" },
     });
   } catch (error) {

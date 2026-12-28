@@ -9,7 +9,7 @@ import {
   Check,
 } from "lucide-react";
 
-import { getServiceById, getServices } from "@/lib/actions/service-action";
+import { getServiceBySlug, getServices } from "@/lib/actions/service-action";
 import { Status } from "@/lib/types";
 
 const fallbackImage =
@@ -23,7 +23,7 @@ export default async function ServiceDetailPage({
   const { slug } = await params;
   await connection();
 
-  const result = await getServiceById(slug);
+  const result = await getServiceBySlug(slug);
 
   if (!result.success || !result.data) {
     if (result.message === "Service not found") notFound();
@@ -281,7 +281,7 @@ export default async function ServiceDetailPage({
               {relatedServices.map((relatedService, index) => (
                 <Link
                   key={relatedService.id}
-                  href={`/service/${relatedService.id}`}
+                  href={`/service/${relatedService.slug}`}
                   className="group border border-slate-200 p-5 transition hover:border-orange-300 hover:bg-orange-50/40 sm:p-6"
                 >
                   <p className="font-mono text-xs text-orange-600">

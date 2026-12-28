@@ -347,6 +347,7 @@ model ServiceCategory {
 model Services {
   id               String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   title            String
+  slug             String  @unique
   shortDescription String
   description      String  @db.Text
   image            String?

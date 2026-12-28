@@ -54,9 +54,10 @@ export default async function HomePage() {
 
   const services = allServices
     .filter((service) => service.status === Status.ACTIVE)
-    .map(({ id, title, shortDescription }) => ({
+    .map(({ id, title, slug, shortDescription }) => ({
       id,
       title,
+      slug,
       shortDescription,
     }));
 
