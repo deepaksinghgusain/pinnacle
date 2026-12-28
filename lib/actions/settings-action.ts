@@ -28,6 +28,7 @@ type SiteSettingsPayload = {
 
 function getOptionalString(formData: FormData, key: string): string | undefined {
   const value = formData.get(key)
+  if (value === null) return undefined
 
   const text = String(value).trim()
   return text === "" ? "" : text
